@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Valentine's</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .card {
+            position: relative;
+            width: 350px;
+            height: 480px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            padding: 30px;
+            text-align: center;
+            animation: fadeIn 2s ease;
+        }
+
+        .heart {
+            position: relative;
+            width: 120px;
+            height: 110px;
+            margin: 20px auto;
+            background: #b3003c;
+            transform: rotate(-45deg);
+            animation: beat 1.5s infinite ease-in-out;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 110px;
+            background: #b3003c;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -60px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: 60px;
+            top: 0;
+        }
+
+        .title {
+            font-size: 28px;
+            color: #b3003c;
+            text-shadow: 0 0 10px rgba(179,0,60,0.4);
+        }
+
+        .message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 26px;
+            margin-top: 15px;
+            color: #5c0029;
+        }
+
+        .from {
+            margin-top: 25px;
+            font-size: 18px;
+            color: #7a0033;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        @keyframes beat {
+            0%,100% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.15); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .petal {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: pink;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            from { transform: translateY(-100vh) rotate(0deg); }
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio autoplay loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        <div class="heart"></div>
+
+        <div class="title">
+            Happy Valentine’s 💕
+        </div>
+
+        <div class="message">
+            Sorry I’m Late 💌
+        </div>
+
+        <div class="from">
+            With love, MHZ 💖
+        </div>
+    </div>
+
+    <script>
+        for (let i = 0; i < 30; i++) {
+            let petal = document.createElement("div");
+            petal.classList.add("petal");
+            petal.style.left = Math.random() * 100 + "vw";
+            petal.style.animationDuration = (3 + Math.random() * 5) + "s";
+            petal.style.opacity = Math.random();
+            document.body.appendChild(petal);
+        }
+    </script>
+
+</body>
+</html>
+
+
+
